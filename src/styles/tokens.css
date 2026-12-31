@@ -1,0 +1,173 @@
+/* Design tokens — iOS 26 Liquid Glass style (dark first, light toggle supported) */
+
+:root {
+  --font-display: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+  --font-sans: 'SF Pro Text', -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+
+  /* Spacing and shape */
+  --radius-card: 28px;
+  --radius-neon: 24px;
+  --radius-sm: 14px;
+  --radius-pill: 999px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  /* Motion */
+  --duration-fast: 160ms;
+  --duration-base: 220ms;
+  --duration-slow: 650ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Liquid Glass brand gradients */
+  --peach: #f5ba8b;
+  --mauve: #ad7ab1;
+  --violet: #8353c7;
+  --indigo: #320492;
+  --accent-teal: #ad7ab1;
+  --accent-cyan: #f5ba8b;
+  --accent-purple: #8353c7;
+  --accent-violet: #8353c7;
+  --accent-magenta: #ad7ab1;
+  --accent-gradient: linear-gradient(135deg, #f5ba8b 0%, #ad7ab1 38%, #8353c7 72%, #320492 100%);
+  --btn-gradient: linear-gradient(135deg, #f5ba8b 0%, #ad7ab1 100%);
+  --accent-gradient-soft: linear-gradient(135deg, rgba(245, 186, 139, 0.2) 0%, rgba(173, 122, 177, 0.22) 100%);
+  --accent-glow: 0 8px 24px rgba(173, 122, 177, 0.28);
+
+  /* Pure black + soft indigo/purple/peach glows (default) */
+  --bg: #000000;
+  --bg-glow-1: rgba(50, 4, 146, 0.62);    /* #320492 indigo glow */
+  --bg-glow-2: rgba(90, 43, 187, 0.48);   /* #5A2BBB purple glow */
+  --bg-glow-3: rgba(245, 186, 139, 0.24); /* #F5BA8B peach corner glow */
+  --surface: rgba(22, 18, 32, 0.45);      /* #161220 at 45% */
+  --surface-strong: rgba(22, 18, 32, 0.72);
+  --surface-subtle: rgba(255, 255, 255, 0.06);
+  --border: rgba(255, 255, 255, 0.14);
+  --border-highlight: rgba(255, 255, 255, 0.28);
+  --border-bottom: rgba(255, 255, 255, 0.06);
+  --border-strong: rgba(255, 255, 255, 0.28);
+  --text: #ffffff;
+  --text-muted: #d6d0e0;
+  --text-soft: #ece8f3;
+  --on-accent: #000000;
+  --success: #6ee7b7;
+  --success-bg: rgba(52, 211, 153, 0.16);
+  --warning: #fcd34d;
+  --warning-bg: rgba(252, 211, 77, 0.16);
+  --danger: #fda4af;
+  --danger-bg: rgba(251, 113, 133, 0.18);
+  --ring-track: rgba(255, 255, 255, 0.12);
+  --ring-ongoing: #f5ba8b;
+  --focus-ring: #f5ba8b;
+  --shadow-card: 0 18px 42px rgba(0, 0, 0, 0.55);
+  --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.02) 38%, rgba(255, 255, 255, 0) 60%);
+  --skeleton-base: rgba(255, 255, 255, 0.08);
+  --skeleton-shine: rgba(255, 255, 255, 0.16);
+}
+
+[data-theme='light'] {
+  --bg: #f5f3f8;
+  --bg-glow-1: rgba(131, 83, 199, 0.18);
+  --bg-glow-2: rgba(173, 122, 177, 0.16);
+  --bg-glow-3: rgba(245, 186, 139, 0.28);
+  --surface: rgba(255, 255, 255, 0.68);
+  --surface-strong: rgba(255, 255, 255, 0.88);
+  --surface-subtle: rgba(22, 18, 32, 0.05);
+  --border: rgba(22, 18, 32, 0.12);
+  --border-highlight: rgba(255, 255, 255, 0.9);
+  --border-bottom: rgba(22, 18, 32, 0.08);
+  --border-strong: rgba(22, 18, 32, 0.22);
+  --text: #161220;
+  --text-muted: #4e4560;
+  --text-soft: #2e263d;
+  --on-accent: #000000;
+  --success: #047857;
+  --success-bg: rgba(16, 185, 129, 0.14);
+  --warning: #b45309;
+  --warning-bg: rgba(245, 158, 11, 0.16);
+  --danger: #be123c;
+  --danger-bg: rgba(225, 29, 72, 0.14);
+  --ring-track: rgba(22, 18, 32, 0.1);
+  --ring-ongoing: #c2410c;
+  --focus-ring: #8353c7;
+  --shadow-card: 0 14px 34px rgba(22, 18, 32, 0.09);
+  --glass-sheen: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.1) 42%, rgba(255, 255, 255, 0) 65%);
+  --skeleton-base: rgba(22, 18, 32, 0.08);
+  --skeleton-shine: rgba(22, 18, 32, 0.15);
+}
+
+/* Base reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 14% 12%, var(--bg-glow-1), transparent 46%),
+    radial-gradient(circle at 86% 24%, var(--bg-glow-2), transparent 48%),
+    radial-gradient(circle at 88% 88%, var(--bg-glow-3), transparent 34%);
+  background-attachment: fixed;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,50 @@
+rules_version = '2';
+
+// Replace the email below with your exact Google account email (lowercase).
+// This enforces single-user access AND schema validation on the server.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAllowedOwner(userId) {
+      return request.auth != null
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() == 'sibhiraaj12@gmail.com';
+    }
+
+    function isValidCourse(data) {
+      return data.keys().hasAll(['code', 'title', 'category', 'credits', 'status'])
+        && data.code is string && data.code.size() > 0 && data.code.size() <= 40
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+        && data.category is string && data.category.size() > 0 && data.category.size() <= 80
+        && data.credits is int && data.credits >= 0 && data.credits <= 12
+        && data.status in ['completed', 'ongoing', 'not_cleared', 'pending']
+        && (!('semester' in data) || data.semester == null || (data.semester is int && data.semester >= 1 && data.semester <= 8))
+        && (!('term' in data) || data.term == null || data.term is string);
+    }
+
+    function isValidUserMeta(data) {
+      return data.keys().hasAll(['degree', 'regulation', 'totalRequired', 'categories'])
+        && data.degree is string && data.degree.size() > 0
+        && data.regulation is string && data.regulation.size() > 0
+        && data.totalRequired is number && data.totalRequired > 0
+        && data.categories is list && data.categories.size() > 0;
+    }
+
+    match /users/{userId} {
+      allow read: if isAllowedOwner(userId);
+      allow delete: if isAllowedOwner(userId);
+      allow create, update: if isAllowedOwner(userId) && isValidUserMeta(request.resource.data);
+
+      match /courses/{courseId} {
+        allow read: if isAllowedOwner(userId);
+        allow delete: if isAllowedOwner(userId);
+        allow create, update: if isAllowedOwner(userId) && isValidCourse(request.resource.data);
+      }
+    }
+
+    // Deny everything else by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

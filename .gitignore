@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+dist/
+.vite/
+
+# Private student data and backups — NEVER commit or bundle these files
+credits-data.json
+credits-backup-*.json
+*-backup*.json
+
+# Environment variables with Firebase keys and allowed email
+.env
+.env.local
+.env.*.local
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
