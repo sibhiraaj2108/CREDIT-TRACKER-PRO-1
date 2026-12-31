@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Credit Tracker — B.Tech AI & DS (Regulation 2024)
 
 A private, single-user credit tracker (169 credits) built with Vite, vanilla JavaScript (ES modules), plain CSS custom properties, Firebase Auth (Google only), and Cloud Firestore with persistent local cache. No GPA, CGPA, grades, or grade points anywhere.
@@ -63,3 +64,6 @@ Confirm `credits-data.json`, `.env.local`, and any `credits-backup-*.json` files
 2. Click **Export backup (JSON)** to download a full copy of your categories and courses.
 3. Store the backup safely outside Git (backups matching `credits-backup-*.json` are ignored by `.gitignore`).
 4. To restore, open **Backup**, click **Choose backup JSON**, verify the preview counts, and click **Confirm restore**.
+=======
+# CREDIT-TRACKER-PRO-1
+>>>>>>> 5cf16b5117fca1cef87e7fea6416bd5d3180ca15
